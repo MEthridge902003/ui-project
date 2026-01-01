@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="style.css">
+    <title>AI Interface Lab</title>
+</head>    
+<body>
+    <div class="container">
+        <div class="pane" id="chat-pane">
+            <h2>Main Screen</h2>
+            <div id="chat-history"></div>
+            <div class="input-group">
+                <input type="text" id="user-input" placeholder="Ask an AI...">
+                <button onclick="sendToScreen()">Send</button>
+            </div>
+        </div>
+        <div class="pane" id="data-pane">
+            <h2>Screen II</h2>
+            <div id="screen-2"></div>
+            <button onclick="clearData()" class="wipe-btn">Clear</button>
+            
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>

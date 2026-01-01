@@ -1,0 +1,103 @@
+/* Gemini called this the "Cyber-Glass" css */
+/* Global Setup */
+body {
+    bockground-color:#0d0d0d;
+    color:#00ff41; /* Matrix Green :) */
+    font-family: 'Courier New', Courier, monospace;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    margin:0;
+    overflow:hidden;
+}
+/* The Main Container */
+.container {
+    display:flex;
+    gap:30px;
+    width:90%;
+    max-width:1200px;
+}
+/* The "Glass Panel" Panes */
+.pane {
+    flex:1;
+    background: rgba(20, 20, 20, 0.8); /* Semi-transparent dark background */
+    border: 1px solid #00ff41; /* Green border */
+    border-radius:12px;
+    padding:20px;
+    height:400px;
+    display:flex;
+    flex-direction:column;
+    box-shadow: 0 0 15px rgba(0,225,65,0.2),
+                inset 0 0 10px rgba(0,225,65,0.1);
+    backdrop-filter: blur(5px); /* Frosted glass effect */            
+}
+/* Headers */
+h2 {
+    text-transform:uppercase;
+    font-size:1rem;
+    letter-spacing:2px;
+    border-bottom:10px;
+    margin-top: 0;
+    color:#a0ffa0;
+}
+/* Content Areas */
+#chat-history, #screen-2 {
+    flex-grow:1;
+    overflow-y:auto;
+    margin-bottom:15px;
+    padding:10px;
+    background: rgba(0,0,0,0.3);
+    border-radius:4px;
+}
+#screen-2 {
+    white-space: pre-wrap;
+}
+
+/* Input Group */
+.input-group {
+    display:flex;
+    gap:10px;
+}
+input[type="text"] {
+    flex-grow:1;
+    background: #000;
+    border: 1px solid #004400;
+    color:#00ff41;
+    padding:10px;
+    border-radius:4px;
+    outline:none;
+}
+input[type="text"]:focus {
+    border-color:#00ff41;
+    box-shadow: 0 0 5px #00ff41;
+} 
+button {
+    background:#004400;
+    color:#00ff41;
+    border: 1px solid #00ff41;
+    padding:10px 20px;
+    cursor:pointer;
+    text-transform:uppercase;
+    transition: all 0.3s ease;
+}   
+button:hover {
+    background:#00ff41;
+    color:#000;
+    box-shadow:0 0 15px #00ff41;
+}
+/* Blinking Cursor */
+#screen-2::after {
+    content: '|';
+    animation: blink 1s infinite;
+}
+@keyframes blink {
+    0% { opacity:0;}
+    50% { opacity:1;}
+    100% { opacity:0;}
+}
+.close-btn:hover {
+    color:#ff0000;
+    text-shadow:0 0 10px #ff0000;
+    cursor:pointer;
+}
